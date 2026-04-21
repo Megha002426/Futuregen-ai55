@@ -1,0 +1,247 @@
+[
+  {
+    "id": 1,
+    "timestamp": "2026-04-21T14:18:50.198207",
+    "type": "IOT_MOTION",
+    "severity": "MEDIUM",
+    "message": "PIR Motion spike: 90.3%"
+  },
+  {
+    "id": 2,
+    "timestamp": "2026-04-21T14:19:57.365019",
+    "type": "IOT_SOUND",
+    "severity": "HIGH",
+    "message": "Loud sound detected: 97.4 dB"
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-04-21T14:19:57.817341",
+    "type": "MOTION_DETECTED",
+    "severity": "MEDIUM",
+    "message": "Motion detected (intensity 56%)"
+  },
+  {
+    "id": 4,
+    "timestamp": "2026-04-21T14:20:02.317844",
+    "type": "INTRUDER_DETECTED",
+    "severity": "CRITICAL",
+    "message": "Unauthorized person detected!"
+  },
+  {
+    "id": 5,
+    "timestamp": "2026-04-21T14:23:23.747869",
+    "type": "IOT_SOUND",
+    "severity": "HIGH",
+    "message": "Loud sound detected: 94.3 dB"
+  },
+  {
+    "id": 6,
+    "timestamp": "2026-04-21T14:23:43.980120",
+    "type": "MOTION_DETECTED",
+    "severity": "MEDIUM",
+    "message": "Motion detected (intensity 100%)"
+  },
+  {
+    "id": 7,
+    "timestamp": "2026-04-21T14:23:44.135816",
+    "type": "INTRUDER_DETECTED",
+    "severity": "CRITICAL",
+    "message": "Unauthorized person detected!"
+  },
+  {
+    "id": 8,
+    "timestamp": "2026-04-21T14:23:57.555325",
+    "type": "MOTION_DETECTED",
+    "severity": "MEDIUM",
+    "message": "Motion detected (intensity 100%)"
+  },
+  {
+    "id": 9,
+    "timestamp": "2026-04-21T14:23:57.856463",
+    "type": "INTRUDER_DETECTED",
+    "severity": "CRITICAL",
+    "message": "Unauthorized person detected!"
+  },
+  {
+    "id": 10,
+    "timestamp": "2026-04-21T15:14:18.379031",
+    "type": "MOTION_DETECTED",
+    "severity": "MEDIUM",
+    "message": "Motion detected (intensity 100%)"
+  },
+  {
+    "id": 11,
+    "timestamp": "2026-04-21T15:14:22.379988",
+    "type": "INTRUDER_DETECTED",
+    "severity": "CRITICAL",
+    "message": "Unauthorized person detected!"
+  },
+  {
+    "id": 12,
+    "timestamp": "2026-04-21T15:24:24.460909",
+    "type": "IOT_MOTION",
+    "severity": "MEDIUM",
+    "message": "PIR Motion spike: 73.6%"
+  },
+  {
+    "id": 13,
+    "timestamp": "2026-04-21T15:24:54.653110",
+    "type": "IOT_FIRE",
+    "severity": "CRITICAL",
+    "message": "Fire/Heat anomaly! Temp: 65.2\u00b0C, Smoke: 329.9 ppm"
+  },
+  {
+    "id": 14,
+    "timestamp": "2026-04-21T15:27:52.265527",
+    "type": "IOT_SOUND",
+    "severity": "HIGH",
+    "message": "Loud sound detected: 112.4 dB"
+  },
+  {
+    "id": 15,
+    "timestamp": "2026-04-21T15:27:58.287344",
+    "type": "IOT_MOTION",
+    "severity": "MEDIUM",
+    "message": "PIR Motion spike: 72.1%"
+  },
+  {
+    "id": 16,
+    "timestamp": "2026-04-21T15:28:30.442284",
+    "type": "IOT_DOOR",
+    "severity": "HIGH",
+    "message": "Door/Window opened unexpectedly"
+  },
+  {
+    "id": 17,
+    "timestamp": "2026-04-21T15:29:20.659662",
+    "type": "IOT_MOTION",
+    "severity": "MEDIUM",
+    "message": "PIR Motion spike: 87.7%"
+  },
+  {
+    "id": 18,
+    "timestamp": "2026-04-21T15:30:20.974188",
+    "type": "IOT_DOOR",
+    "severity": "HIGH",
+    "message": "Door/Window opened unexpectedly"
+  },
+  {
+    "id": 19,
+    "timestamp": "2026-04-21T15:30:41.069223",
+    "type": "IOT_SOUND",
+    "severity": "HIGH",
+    "message": "Loud sound detected: 92.3 dB"
+  },
+  {
+    "id": 20,
+    "timestamp": "2026-04-21T15:31:01.147267",
+    "type": "IOT_MOTION",
+    "severity": "MEDIUM",
+    "message": "PIR Motion spike: 86.2%"
+  },
+  {
+    "id": 21,
+    "timestamp": "2026-04-21T15:31:27.257278",
+    "type": "IOT_DOOR",
+    "severity": "HIGH",
+    "message": "Door/Window opened unexpectedly"
+  },
+  {
+    "id": 22,
+    "timestamp": "2026-04-21T21:10:34.100957",
+    "type": "IOT_DOOR",
+    "severity": "HIGH",
+    "message": "Door/Window opened unexpectedly"
+  },
+  {
+    "id": 23,
+    "timestamp": "2026-04-21T21:10:42.188184",
+    "type": "IOT_SOUND",
+    "severity": "HIGH",
+    "message": "Loud sound detected: 96.9 dB"
+  },
+  {
+    "id": 24,
+    "timestamp": "2026-04-21T21:10:48.253135",
+    "type": "IOT_MOTION",
+    "severity": "MEDIUM",
+    "message": "PIR Motion spike: 94.4%"
+  },
+  {
+    "id": 25,
+    "timestamp": "2026-04-21T21:11:56.587864",
+    "type": "IOT_DOOR",
+    "severity": "HIGH",
+    "message": "Door/Window opened unexpectedly"
+  },
+  {
+    "id": 26,
+    "timestamp": "2026-04-21T21:12:24.781656",
+    "type": "IOT_FIRE",
+    "severity": "CRITICAL",
+    "message": "Fire/Heat anomaly! Temp: 75.3\u00b0C, Smoke: 307.5 ppm"
+  },
+  {
+    "id": 27,
+    "timestamp": "2026-04-21T21:13:06.960742",
+    "type": "IOT_SOUND",
+    "severity": "HIGH",
+    "message": "Loud sound detected: 96.5 dB"
+  },
+  {
+    "id": 28,
+    "timestamp": "2026-04-21T21:13:06.993188",
+    "type": "IOT_DOOR",
+    "severity": "HIGH",
+    "message": "Door/Window opened unexpectedly"
+  },
+  {
+    "id": 29,
+    "timestamp": "2026-04-21T21:13:19.092276",
+    "type": "IOT_FIRE",
+    "severity": "CRITICAL",
+    "message": "Fire/Heat anomaly! Temp: 67.7\u00b0C, Smoke: 411.3 ppm"
+  },
+  {
+    "id": 30,
+    "timestamp": "2026-04-21T21:13:31.170581",
+    "type": "IOT_MOTION",
+    "severity": "MEDIUM",
+    "message": "PIR Motion spike: 76.9%"
+  },
+  {
+    "id": 31,
+    "timestamp": "2026-04-21T21:14:07.360389",
+    "type": "IOT_SOUND",
+    "severity": "HIGH",
+    "message": "Loud sound detected: 111.0 dB"
+  },
+  {
+    "id": 32,
+    "timestamp": "2026-04-21T21:28:33.036245",
+    "type": "IOT_DOOR",
+    "severity": "HIGH",
+    "message": "Door/Window opened unexpectedly"
+  },
+  {
+    "id": 33,
+    "timestamp": "2026-04-21T21:28:45.134747",
+    "type": "IOT_MOTION",
+    "severity": "MEDIUM",
+    "message": "PIR Motion spike: 82.2%"
+  },
+  {
+    "id": 34,
+    "timestamp": "2026-04-21T21:42:39.846110",
+    "type": "MOTION_DETECTED",
+    "severity": "MEDIUM",
+    "message": "Motion detected (intensity 100%)"
+  },
+  {
+    "id": 35,
+    "timestamp": "2026-04-21T21:42:41.181708",
+    "type": "INTRUDER_DETECTED",
+    "severity": "CRITICAL",
+    "message": "Unauthorized person detected!"
+  }
+]

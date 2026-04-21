@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuardianAI – Real-Time Security Monitoring</title>
+  <meta name="description" content="AI-powered real-time safety and security monitoring system with face recognition, motion detection, and IoT sensor integration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ════════════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v6c0 5.25 3.75 10.15 9 11.35C17.25 23.15 21 18.25 21 13V7L12 2z" fill="currentColor" opacity="0.9"/><path d="M9 12l2 2 4-4" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <h1 class="brand-name">GuardianAI</h1>
+      <span class="brand-sub">Security Intelligence Platform</span>
+    </div>
+  </div>
+
+  <div class="header-center">
+    <div class="threat-badge" id="globalThreatBadge" data-level="SAFE">
+      <span class="threat-dot" id="threatDot"></span>
+      <span class="threat-label">THREAT LEVEL:</span>
+      <span class="threat-value" id="threatValue">SAFE</span>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="stat-pill">
+      <span class="stat-icon">📡</span>
+      <span id="clientCount">0</span> online
+    </div>
+    <div class="clock" id="clock"></div>
+    <button class="btn-icon" id="alertSoundBtn" title="Toggle alert sound">🔔</button>
+  </div>
+</header>
+
+<!-- ══ MAIN GRID ══════════════════════════════════════════════ -->
+<main class="main-grid">
+
+  <!-- ── CAMERA FEED ──────────────────────────────────────── -->
+  <section class="card camera-card" id="cameraSection">
+    <div class="card-header">
+      <span class="card-title">
+        <span class="status-dot" id="camDot"></span>
+        Live Camera Feed
+      </span>
+      <div class="cam-controls">
+        <button class="btn btn-success" id="startCamBtn">▶ Start Camera</button>
+        <button class="btn btn-danger"  id="stopCamBtn"  disabled>■ Stop</button>
+      </div>
+    </div>
+    <div class="camera-wrap">
+      <img id="camFeed" src="" alt="Camera Feed" class="cam-feed" />
+      <div class="cam-overlay" id="camOverlay">
+        <div class="scan-ring"></div>
+        <div class="cam-placeholder-text">
+          <span class="icon-large">📷</span>
+          <p>Click <strong>Start Camera</strong> to begin monitoring</p>
+        </div>
+      </div>
+      <!-- Alert flash -->
+      <div class="alert-flash" id="alertFlash"></div>
+      <!-- Scanning lines animation -->
+      <div class="scan-line" id="scanLine"></div>
+    </div>
+    <div class="cam-stats">
+      <div class="cam-stat">
+        <span class="cam-stat-label">Motion</span>
+        <div class="mini-bar-wrap"><div class="mini-bar" id="motionBar"></div></div>
+        <span class="cam-stat-val" id="motionVal">0%</span>
+      </div>
+      <div class="cam-stat">
+        <span class="cam-stat-label">Faces</span>
+        <span class="cam-stat-val" id="faceCount">0</span>
+      </div>
+      <div class="cam-stat">
+        <span class="cam-stat-label">Status</span>
+        <span class="cam-stat-val status-text" id="camStatus">Offline</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THREAT METER ──────────────────────────────────────── -->
+  <section class="card threat-card">
+    <div class="card-header">
+      <span class="card-title">🎯 Threat Monitor</span>
+    </div>
+    <div class="threat-gauge-wrap">
+      <canvas id="threatGauge" width="240" height="140"></canvas>
+      <div class="threat-level-label" id="threatLevelLabel">SAFE</div>
+    </div>
+    <div class="threat-levels">
+      <div class="tl-item tl-safe">SAFE</div>
+      <div class="tl-item tl-low">LOW</div>
+      <div class="tl-item tl-medium">MEDIUM</div>
+      <div class="tl-item tl-high">HIGH</div>
+      <div class="tl-item tl-critical">CRITICAL</div>
+    </div>
+    
+    <div class="panic-zone">
+      <button class="btn-panic" id="panicBtn">
+        <span class="panic-icon">🚨</span>
+        TRIGGER PANIC ALERT
+      </button>
+      <p class="panic-hint">Broadcasts emergency alert to all units</p>
+    </div>
+
+    <div class="event-ticker" id="eventTicker">
+      <p class="ticker-empty">No active threats detected</p>
+    </div>
+  </section>
+
+  <!-- ── ALERT SETTINGS ────────────────────────────────────── -->
+  <section class="card settings-card">
+    <div class="card-header">
+      <span class="card-title">⚙️ Alert Configuration</span>
+    </div>
+    <div class="settings-grid">
+      <div class="setting-item">
+        <div class="setting-info">
+          <span class="setting-name">SMS Notifications</span>
+          <span class="setting-desc">Send alerts via Twilio API</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="smsToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <div class="setting-info">
+          <span class="setting-name">AI Face Recog</span>
+          <span class="setting-desc">Identify known personnel</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="faceRecogToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <div class="setting-info">
+          <span class="setting-name">Auto-Archive</span>
+          <span class="setting-desc">Save alert clips to cloud</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="archiveToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── IOT SENSORS ───────────────────────────────────────── -->
+  <section class="card sensors-card">
+    <div class="card-header">
+      <span class="card-title">🌐 IoT Sensors</span>
+      <span class="live-badge">LIVE</span>
+    </div>
+    <div class="sensor-grid">
+      <div class="sensor-tile" id="sensor-motion">
+        <div class="sensor-icon">📡</div>
+        <div class="sensor-info">
+          <span class="sensor-name">Motion Sensor</span>
+          <span class="sensor-val" id="sv-motion">--</span>
+        </div>
+        <div class="sensor-ring" id="sr-motion"></div>
+      </div>
+      <div class="sensor-tile" id="sensor-sound">
+        <div class="sensor-icon">🔊</div>
+        <div class="sensor-info">
+          <span class="sensor-name">Sound Level</span>
+          <span class="sensor-val" id="sv-sound">--</span>
+        </div>
+        <div class="sensor-ring" id="sr-sound"></div>
+      </div>
+      <div class="sensor-tile" id="sensor-temperature">
+        <div class="sensor-icon">🌡️</div>
+        <div class="sensor-info">
+          <span class="sensor-name">Temperature</span>
+          <span class="sensor-val" id="sv-temperature">--</span>
+        </div>
+        <div class="sensor-ring" id="sr-temperature"></div>
+      </div>
+      <div class="sensor-tile" id="sensor-smoke">
+        <div class="sensor-icon">💨</div>
+        <div class="sensor-info">
+          <span class="sensor-name">Smoke / Gas</span>
+          <span class="sensor-val" id="sv-smoke">--</span>
+        </div>
+        <div class="sensor-ring" id="sr-smoke"></div>
+      </div>
+      <div class="sensor-tile" id="sensor-door">
+        <div class="sensor-icon">🚪</div>
+        <div class="sensor-info">
+          <span class="sensor-name">Door Sensor</span>
+          <span class="sensor-val" id="sv-door">--</span>
+        </div>
+        <div class="sensor-ring" id="sr-door"></div>
+      </div>
+      <div class="sensor-tile" id="sensor-light">
+        <div class="sensor-icon">💡</div>
+        <div class="sensor-info">
+          <span class="sensor-name">Ambient Light</span>
+          <span class="sensor-val" id="sv-light">--</span>
+        </div>
+        <div class="sensor-ring" id="sr-light"></div>
+      </div>
+    </div>
+    <canvas id="sensorChart" height="120"></canvas>
+  </section>
+
+  <!-- ── INCIDENT LOG ──────────────────────────────────────── -->
+  <section class="card log-card">
+    <div class="card-header">
+      <span class="card-title">📋 Incident Log</span>
+      <div class="log-controls">
+        <input class="search-box" id="logSearch" placeholder="🔍 Search..." />
+        <button class="btn btn-ghost" id="clearLogBtn">🗑 Clear</button>
+      </div>
+    </div>
+    <div class="log-list" id="logList">
+      <div class="log-empty">No incidents recorded yet</div>
+    </div>
+  </section>
+
+  <!-- ── FACE REGISTRATION ─────────────────────────────────── -->
+  <section class="card register-card">
+    <div class="card-header">
+      <span class="card-title">🪪 Register Authorized Face</span>
+    </div>
+    <div class="register-form">
+      <input class="input" type="text" id="regName" placeholder="Person's name" />
+      <label class="file-label" for="regFile">
+        <span id="regFileText">📁 Choose photo (JPG/PNG)</span>
+        <input type="file" id="regFile" accept="image/*" />
+      </label>
+      <button class="btn btn-primary" id="regBtn">✅ Register Face</button>
+      <div class="reg-status" id="regStatus"></div>
+    </div>
+    <div class="authorized-list">
+      <h4 class="auth-list-title">Authorized Personnel</h4>
+      <ul class="auth-list" id="authList">
+        <li class="auth-empty">Loading...</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SYSTEM MATRIX (TERMINAL) ────────────────────────── -->
+  <section class="card terminal-card">
+    <div class="card-header">
+      <span class="card-title">📟 System Matrix Stream</span>
+      <span class="terminal-status">SECURE_LINK_ACTIVE</span>
+    </div>
+    <div class="terminal-body" id="terminalStream">
+      <div class="term-line">> Initializing GuardianAI v2.4.0...</div>
+      <div class="term-line">> Core detection modules: ONLINE</div>
+      <div class="term-line">> WebSocket secure link established.</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ ALERT TOAST ════════════════════════════════════════════ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ══ ALARM AUDIO ════════════════════════════════════════════ -->
+<audio id="alarmAudio" loop>
+  <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=" />
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script src="/static/js/dashboard.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
